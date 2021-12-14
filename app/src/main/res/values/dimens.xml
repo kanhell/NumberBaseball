@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="NumberButton_width">55dp</dimen>
+    <dimen name="NumberButton_height">65dp</dimen>
+    <dimen name="NumberButton_interval">5dp</dimen>
+    <dimen name="NumberButton_textSize">40sp</dimen>
+
+    <dimen name="Homerun_info">40sp</dimen>
+</resources>

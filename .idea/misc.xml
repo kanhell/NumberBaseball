@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable-v24/border_black.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable-v24/ic_baseline_exit_to_app_60.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable-v24/ic_baseline_help_60.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable-v24/ic_baseline_keyboard_backspace_60.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/drawable/border_preparing.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_help.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_homerun.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_main.xml" value="0.3515625" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_play.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_setting.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/activity_title.xml" value="0.2046875" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/item_corrects.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/item_number_card.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/item_playrecycler.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/layout/item_titles.xml" value="0.2046875" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.38229166666666664" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_help.xml" value="0.3012658227848101" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_homerun.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_main.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_play.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_player.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_ramdom.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_set_number.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_setting.xml" value="0.36614583333333334" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>
