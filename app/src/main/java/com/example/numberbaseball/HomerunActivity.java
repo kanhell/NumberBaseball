@@ -21,6 +21,7 @@ public class HomerunActivity extends AppCompatActivity {
     private LinearLayout layout_minute;
 
     private int count;
+    private boolean ramdom;
 
 
 
@@ -44,10 +45,11 @@ public class HomerunActivity extends AppCompatActivity {
         /* 값 받아서 TextView 에 입력 */
         // 값 받기
         Intent intent = getIntent();
+        count = intent.getIntExtra("count", 0);
+        ramdom = intent.getBooleanExtra("ramdom", true);
         String str_question_count = intent.getStringExtra("count_question");
         String str_time_minute = intent.getStringExtra("time_minute");
         String str_time_second = intent.getStringExtra("time_second");
-        count = intent.getIntExtra("count", 0);
         // 값 입력
         tv_number_count.setText(Integer.toString(count));
         tv_question_count.setText(str_question_count);
@@ -68,7 +70,8 @@ public class HomerunActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(HomerunActivity.this, PlayActivity.class);
                 intent.putExtra("count", count);
-                setResult(50, intent);
+                intent.putExtra("ramdom", ramdom);
+                setResult(61, intent);
                 finish();
             }
         });
@@ -79,7 +82,8 @@ public class HomerunActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(HomerunActivity.this, PlayActivity.class);
-                setResult(60, intent);
+                intent.putExtra("ramdom", ramdom);
+                setResult(62, intent);
                 finish();
             }
         });

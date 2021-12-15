@@ -1,5 +1,6 @@
 package com.example.numberbaseball;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -17,6 +18,37 @@ public class RamdomActivity extends AppCompatActivity {
     private Button btn_withFriend;
 
     private int count;
+
+
+
+
+    // Intent Result & Request
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        // 다시하기
+        if (requestCode == 30 && resultCode == 51) {
+            count = data.getIntExtra("count", 0);
+            boolean ramdom = data.getBooleanExtra("ramdom", true);
+            Intent intent = new Intent(RamdomActivity.this, PlayActivity.class);
+            intent.putExtra("count", count);
+            intent.putExtra("ramdom", ramdom);
+            startActivityForResult(intent, 30);
+            Log.i("selected", "ramdom? false");
+            Log.v("MOVE", "Player -> SetNumber");
+
+        }
+
+        // 나가기
+        else if (requestCode == 30 && (resultCode == 52 || resultCode == 42)) {
+            Intent intent = new Intent(RamdomActivity.this, SettingActivity.class);
+            setResult(32, intent);
+            finish();
+        }
+    }
+
+
 
 
     @Override
@@ -55,8 +87,7 @@ public class RamdomActivity extends AppCompatActivity {
                 Intent intent = new Intent(RamdomActivity.this, PlayActivity.class);
                 intent.putExtra("count", count);
                 intent.putExtra("ramdom", request);
-                startActivityForResult(intent, 70);
-                finish();
+                startActivityForResult(intent, 30);
                 Log.i("selected", "ramdom? true");
                 Log.v("MOVE", "Player -> Play");
             }
@@ -71,8 +102,7 @@ public class RamdomActivity extends AppCompatActivity {
                 Intent intent = new Intent(RamdomActivity.this, setNumberActivity.class);
                 intent.putExtra("count", count);
                 intent.putExtra("ramdom", request);
-                startActivityForResult(intent, 75);
-                finish();
+                startActivityForResult(intent, 30);
                 Log.i("selected", "ramdom? false");
                 Log.v("MOVE", "Player -> SetNumber");
             }

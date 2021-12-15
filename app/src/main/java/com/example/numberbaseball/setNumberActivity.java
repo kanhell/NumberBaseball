@@ -29,6 +29,28 @@ public class setNumberActivity extends AppCompatActivity {
     private boolean ramdom;
 
 
+
+    // Intent Result & Request
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        // 다시하기
+        if (requestCode == 40 && resultCode == 51) {
+            count = data.getIntExtra("count", 0);
+            ramdom = data.getBooleanExtra("ramdom", true);
+
+        }
+
+        // 나가기
+        else if (requestCode == 40 && resultCode == 52) {
+            Intent intent = new Intent(setNumberActivity.this, RamdomActivity.class);
+            setResult(42, intent);
+            finish();
+        }
+    }
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -109,8 +131,7 @@ public class setNumberActivity extends AppCompatActivity {
                         intent.putExtra("count", count);
                         intent.putExtra("ramdom", ramdom);
                         intent.putExtra("setted_number", numbers);
-                        startActivity(intent);
-                        finish();
+                        startActivityForResult(intent, 40);
                         Log.v("MOVE", "setNumber -> Play");
                     }
             }

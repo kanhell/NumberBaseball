@@ -101,19 +101,38 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         super.onActivityResult(requestCode, resultCode, data);
 
         // 다시하기
-        if (requestCode == 40 && resultCode == 50) {
+        if (requestCode == 50 && resultCode == 61) {
             int count = data.getIntExtra("count", 0);
+            boolean ramdom = data.getBooleanExtra("ramdom", true);
 
-            Intent intent = new Intent(PlayActivity.this, SettingActivity.class);
-            intent.putExtra("count", count);
-            setResult(20, intent);
-            finish();
+            // 직접입력
+            if (!ramdom) {
+                Intent intent = new Intent(PlayActivity.this, setNumberActivity.class);
+                intent.putExtra("count", count);
+                intent.putExtra("ramdom", ramdom);
+                setResult(51, intent);
+                finish();
+            // 랜덤
+            } else if (ramdom) {
+                Intent intent = new Intent(PlayActivity.this, RamdomActivity.class);
+                intent.putExtra("count", count);
+                intent.putExtra("ramdom", ramdom);
+                setResult(51, intent);
+                finish();
+            }
         }
 
         // 나가기
-        else if (requestCode == 40 && resultCode == 60) {
-            Intent intent = new Intent(PlayActivity.this, SettingActivity.class);
-            setResult(30, intent);
+        else if (requestCode == 50 && resultCode == 62) {
+            boolean ramdom = data.getBooleanExtra("ramdom", true);
+            Intent intent;
+            if (ramdom) {
+                intent = new Intent(PlayActivity.this, setNumberActivity.class);
+            } else {
+                intent = new Intent(PlayActivity.this, RamdomActivity.class);
+            }
+
+            setResult(52, intent);
             finish();
         }
     }
@@ -357,11 +376,13 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
                         // Intent
                         Intent intent = new Intent(PlayActivity.this, HomerunActivity.class);
+                        intent.putExtra("count", count);
+                        intent.putExtra("ramdom", ramdom);
                         intent.putExtra("count_question", count_question);
                         intent.putExtra("time_minute", Integer.toString(min));
                         intent.putExtra("time_second", Integer.toString(sec) +"."+ time_mSec);
-                        intent.putExtra("count", count);
-                        startActivityForResult(intent, 40);
+                        timeThread.interrupt();
+                        startActivityForResult(intent, 50);
 
 
                     }
