@@ -13,7 +13,7 @@ import android.widget.ImageButton;
 public class RamdomActivity extends AppCompatActivity {
 
     private ImageButton btn_back;
-    private Button btn_alone;
+    private Button btn_ramdom;
     private Button btn_withFriend;
 
     private int count;
@@ -28,7 +28,7 @@ public class RamdomActivity extends AppCompatActivity {
 
         /* 연결 */
         btn_back = (ImageButton) findViewById(R.id.btn_back);
-        btn_alone = (Button) findViewById(R.id.btn_alone);
+        btn_ramdom = (Button) findViewById(R.id.btn_ramdom);
         btn_withFriend = (Button) findViewById(R.id.btn_withFriend);
 
 
@@ -47,33 +47,33 @@ public class RamdomActivity extends AppCompatActivity {
         });
 
 
-        /* btn_alone = PlayActivity */
-        btn_alone.setOnClickListener(new View.OnClickListener() {
+        /* btn_ramdom = PlayActivity */
+        btn_ramdom.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 boolean request = true;
                 Intent intent = new Intent(RamdomActivity.this, PlayActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("alone", request);
+                intent.putExtra("ramdom", request);
                 startActivityForResult(intent, 70);
                 finish();
-                Log.i("selected", "alone? true");
+                Log.i("selected", "ramdom? true");
                 Log.v("MOVE", "Player -> Play");
             }
         });
 
 
-        /* btn_alone = setNumberActivity */
+        /* btn_ramdom = setNumberActivity */
         btn_withFriend.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 boolean request = false;
                 Intent intent = new Intent(RamdomActivity.this, setNumberActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("alone", request);
+                intent.putExtra("ramdom", request);
                 startActivityForResult(intent, 75);
                 finish();
-                Log.i("selected", "alone? false");
+                Log.i("selected", "ramdom? false");
                 Log.v("MOVE", "Player -> SetNumber");
             }
         });

@@ -44,7 +44,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
     // getIntent
     private int count;
-    private boolean alone;
+    private boolean ramdom;
     private ArrayList<String> setted_number = new ArrayList<String>() ;
 
     // buttons
@@ -139,7 +139,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         /* getIntent */
         Intent intent = getIntent();
         count = intent.getIntExtra("count", 0);
-        alone = intent.getBooleanExtra("alone", true);
+        ramdom = intent.getBooleanExtra("ramdom", true);
         setted_number = intent.getStringArrayListExtra("setted_number");
         Log.d("variable", "setted_number: "+ setted_number);
 
@@ -211,7 +211,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
         /* 숫자 설정 = correctsNumbers_all[] = 걍 넣기, correctsNumbers[] = 순서 맞게 */
 
-        if (alone) {
+        if (ramdom) {
             // 랜덤 숫자
             int[] candidate_numbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
             candidate_numbers = shuffle(candidate_numbers);
@@ -233,7 +233,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
 //            Toast.makeText(getApplicationContext(), test, Toast.LENGTH_SHORT).show();
 
-        } else if (!alone){
+        } else if (!ramdom){
             String test = "";
             for (int i = 0; i< count; i++) {
                 correctsNumbers.put("number"+Integer.toString(i), Integer.valueOf(setted_number.get(i)));
@@ -244,7 +244,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 //            Toast.makeText(getApplicationContext(), test, Toast.LENGTH_SHORT).show();
 
         } else {
-            Toast.makeText(getApplicationContext(), "alone 찾을 수 없음(set numbers)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "ramdom 찾을 수 없음(set numbers)", Toast.LENGTH_SHORT).show();
         }
 
 

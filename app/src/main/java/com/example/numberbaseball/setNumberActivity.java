@@ -26,7 +26,7 @@ public class setNumberActivity extends AppCompatActivity {
     private Button enter;
 
     private int count;
-    private boolean alone;
+    private boolean ramdom;
 
 
     @Override
@@ -45,7 +45,7 @@ public class setNumberActivity extends AppCompatActivity {
         /* getIntent */
         Intent intent = getIntent();
         count = intent.getIntExtra("count", 0);
-        alone = intent.getBooleanExtra("alone", true);
+        ramdom = intent.getBooleanExtra("ramdom", true);
 
 
         /* btn_back = 현재 Activity 끄기 (SettingActivity로) */
@@ -107,7 +107,7 @@ public class setNumberActivity extends AppCompatActivity {
                         // intent
                         Intent intent = new Intent(setNumberActivity.this, PlayActivity.class);
                         intent.putExtra("count", count);
-                        intent.putExtra("alone", alone);
+                        intent.putExtra("ramdom", ramdom);
                         intent.putExtra("setted_number", numbers);
                         startActivity(intent);
                         finish();
