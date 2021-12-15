@@ -66,9 +66,7 @@ public class setNumberActivity extends AppCompatActivity {
                 String number = et_number.getText().toString();
                 ArrayList<String> numbers = new ArrayList<String>(Arrays.asList(number.split("")));
 
-                String test = numbers.get(0);
-
-                if (numbers.get(0) == " ") {
+                if (numbers.get(0).equals("")) {
                     numbers.remove(0);
                 }
 

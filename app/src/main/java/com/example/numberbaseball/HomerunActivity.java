@@ -49,7 +49,7 @@ public class HomerunActivity extends AppCompatActivity {
         String str_time_second = intent.getStringExtra("time_second");
         count = intent.getIntExtra("count", 0);
         // 값 입력
-        tv_number_count.setText(count);
+        tv_number_count.setText(Integer.toString(count));
         tv_question_count.setText(str_question_count);
         tv_time_second.setText(str_time_second);
         // minute
