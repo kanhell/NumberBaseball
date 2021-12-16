@@ -11,7 +11,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -234,7 +233,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
             // 랜덤 숫자
             int[] candidate_numbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
             candidate_numbers = shuffle(candidate_numbers);
-            String test = "";
 
             int start = 0;
 
@@ -247,20 +245,15 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
             for (int i = start; i < count+start; i++) {
                 correctsNumbers.put("number"+Integer.toString(i-start), candidate_numbers[i]);
                 correctsNumbers_all.add(candidate_numbers[i]);
-//                test = test + candidate_numbers[i];
             }
 
-//            Toast.makeText(getApplicationContext(), test, Toast.LENGTH_SHORT).show();
 
         } else if (!ramdom){
-            String test = "";
             for (int i = 0; i< count; i++) {
                 correctsNumbers.put("number"+Integer.toString(i), Integer.valueOf(setted_number.get(i)));
                 correctsNumbers_all.add(Integer.valueOf(setted_number.get(i)));
-//                test = test + setted_number.get(i);
             }
 
-//            Toast.makeText(getApplicationContext(), test, Toast.LENGTH_SHORT).show();
 
         } else {
             Toast.makeText(getApplicationContext(), "ramdom 찾을 수 없음(set numbers)", Toast.LENGTH_SHORT).show();
@@ -310,12 +303,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                     }
 
 
-                    // TODO: corrects 색 변경
-//                    correct_1.setBackgroundColor(correct_1.getContext().getResources().getColor(R.color.Button_non));
-//                    correct_2.setBackgroundColor(correct_2.getContext().getResources().getColor(R.color.Button_non));
-//                    correct_3.setBackgroundColor(correct_3.getContext().getResources().getColor(R.color.Button_non));
-//                    correct_4.setBackgroundColor(correct_4.getContext().getResources().getColor(R.color.Button_non));
-
 
                     // used -> unused
                     used.clear();
@@ -334,7 +321,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
 
 
-                    // strike, ball 갯수, homerun인지 확인
+                    // strike, ball 갯수, homerun 인지 확인
                     for (int i = 0; i < count; i++) {
                         // strike
                         if (correctEdit.get("correct_"+Integer.toString(i)) == correctsNumbers.get("number"+Integer.toString(i))) {
@@ -362,17 +349,17 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                     }
                     else if (homerun){
 
+                        // RecyclerView 에 입력
+                        list.add(new Data_playRecycler(correctEdit_all, "HOMERUN"));
+                        adapter_playRecycler.notifyDataSetChanged();
+
                         // timeThread 종료
                         timeThread.interrupt();
 
-                        // String으로 변환
+                        // String 으로 변환
                         String count_question = Integer.toString(list.size() + 1);
                         String time_mSec = String.format("%02d", mSec);
 
-//                        // 기록 추가
-//                        if (count == 3) {
-//                            Saves.three.get(0)
-//                        }
 
                         // Intent
                         Intent intent = new Intent(PlayActivity.this, HomerunActivity.class);
@@ -381,7 +368,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                         intent.putExtra("count_question", count_question);
                         intent.putExtra("time_minute", Integer.toString(min));
                         intent.putExtra("time_second", Integer.toString(sec) +"."+ time_mSec);
-                        timeThread.interrupt();
                         startActivityForResult(intent, 50);
 
 
@@ -465,8 +451,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
             for (int i = 0; i < list_cr.size(); i++) {
                 if (list_cr.get(i).getItem_correct().equals(Integer.toString(number))) {
                     list_cr.get(i).setItem_correct("");
-                    // TODO: backgroundColor change
-//                    correct_1.setBackgroundColor(correct_1.getContext().getResources().getColor(R.color.Button_non));
                     adapter_corrects.notifyDataSetChanged();
                     used.remove(Integer.valueOf(number));
                     unused.add(number);
@@ -492,9 +476,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                     list_cr.get(i).setItem_correct(Integer.toString(number));
                     adapter_corrects.notifyDataSetChanged();
 
-                    // TODO: backgroundColor change
-//                    holder_nb.itemView.setBackgroundColor(context.getResources().getColor(R.color.Button_non));
-
                     unused.remove(Integer.valueOf(number));
                     used.add(number);
                     happen_fill = true;
@@ -506,9 +487,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                 toast = Toast.makeText(getApplicationContext(), "빈 자리가 없습니다", Toast.LENGTH_SHORT);
                 toast.show();
             }
-
-
-            // TODO: 사용한 숫자 버튼 회색으로 바꾸기
 
 
 
