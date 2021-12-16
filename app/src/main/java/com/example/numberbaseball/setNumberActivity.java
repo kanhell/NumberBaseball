@@ -108,7 +108,7 @@ public class setNumberActivity extends AppCompatActivity {
                         break CheckInputtedNumber;
                     }
                     // 첫 숫자가 0이야
-                    else if (numbers.get(0) == "0") {
+                    else if (numbers.get(0).equals("0")) {
                         Toast.makeText(getApplicationContext(), "첫 숫자가 0이면 안 됩니다", Toast.LENGTH_SHORT).show();
                         Log.d("InputtedNumber", "0 in first place");
                         break CheckInputtedNumber;
