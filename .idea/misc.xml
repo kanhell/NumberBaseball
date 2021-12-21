@@ -22,13 +22,16 @@
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.38229166666666664" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.38229166666666664" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_help.xml" value="0.3012658227848101" />
-        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_homerun.xml" value="0.36614583333333334" />
-        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_main.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_homerun.xml" value="0.22" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_main.xml" value="0.33" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_play.xml" value="0.36614583333333334" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_player.xml" value="0.36614583333333334" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_ramdom.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_random.xml" value="0.33559782608695654" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_set_number.xml" value="0.36614583333333334" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/activity_setting.xml" value="0.36614583333333334" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/item_corrects.xml" value="0.33559782608695654" />
+        <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/item_number_card.xml" value="0.33559782608695654" />
         <entry key="..\:/Projects_Files/AndroidStudio/NumberBaseball_beforeDragAndDrop/app/src/main/res/layout/item_playrecycler.xml" value="0.34103260869565216" />
       </map>
     </option>

@@ -26,9 +26,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_margin="10dp"
-        android:textSize="20sp"
+        android:text="도움말"
         android:textColor="@color/black"
-        android:text="도움말"/>
+        android:textSize="20sp" />
 
 
 </LinearLayout>

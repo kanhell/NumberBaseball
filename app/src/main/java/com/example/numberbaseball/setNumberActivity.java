@@ -13,11 +13,9 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Set;
 
 public class setNumberActivity extends AppCompatActivity {
 
@@ -26,7 +24,7 @@ public class setNumberActivity extends AppCompatActivity {
     private Button enter;
 
     private int count;
-    private boolean ramdom;
+    private boolean random;
 
 
 
@@ -38,13 +36,13 @@ public class setNumberActivity extends AppCompatActivity {
         // 다시하기
         if (requestCode == 40 && resultCode == 51) {
             count = data.getIntExtra("count", 0);
-            ramdom = data.getBooleanExtra("ramdom", true);
+            random = data.getBooleanExtra("random", true);
 
         }
 
         // 나가기
         else if (requestCode == 40 && resultCode == 52) {
-            Intent intent = new Intent(setNumberActivity.this, RamdomActivity.class);
+            Intent intent = new Intent(setNumberActivity.this, RandomActivity.class);
             setResult(42, intent);
             finish();
         }
@@ -67,10 +65,10 @@ public class setNumberActivity extends AppCompatActivity {
         /* getIntent */
         Intent intent = getIntent();
         count = intent.getIntExtra("count", 0);
-        ramdom = intent.getBooleanExtra("ramdom", true);
+        random = intent.getBooleanExtra("random", true);
 
 
-        /* btn_back = 현재 Activity 끄기 (SettingActivity로) */
+        /* btn_back = 현재 Activity 끄기 (SettingActivity 로) */
         btn_back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -103,7 +101,7 @@ public class setNumberActivity extends AppCompatActivity {
                 CheckInputtedNumber:
                     // 갯수가 달라
                     if (numbers.size() != count) {
-                        Toast.makeText(getApplicationContext(), "설정한 숫자 갯수와 같아야 합니다 (설정값: "+count+")", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getApplicationContext(), "숫자 자릿수를 확인해 주세요 (설정값: "+count+"자리)", Toast.LENGTH_SHORT).show();
                         Log.d("InputtedNumber", "wrong number");
                         break CheckInputtedNumber;
                     }
@@ -129,7 +127,7 @@ public class setNumberActivity extends AppCompatActivity {
                         // intent
                         Intent intent = new Intent(setNumberActivity.this, PlayActivity.class);
                         intent.putExtra("count", count);
-                        intent.putExtra("ramdom", ramdom);
+                        intent.putExtra("random", random);
                         intent.putExtra("setted_number", numbers);
                         startActivityForResult(intent, 40);
                         Log.v("MOVE", "setNumber -> Play");

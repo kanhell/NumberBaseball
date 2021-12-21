@@ -19,6 +19,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -43,13 +44,30 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
     // getIntent
     private int count;
-    private boolean ramdom;
+    private boolean random;
     private ArrayList<String> setted_number = new ArrayList<String>() ;
+
+    private String count_question;
+    private String time_minute;
+    private String time_second;
+
+    // Intent ( 플레이 화면 보기에서 돌아갈 때 )
+    private Intent intent_return;
+    private Boolean R_three = false;
 
     // buttons
     private ImageButton btn_close;
     private ImageButton btn_help;
     private Button btn_enter;
+    private Button btn_again;
+    private Button btn_exit;
+    private Button btn_toHomerun;
+
+    private TextView tv_show_corrects;
+
+    // layouts
+    private LinearLayout layout_input;
+    private LinearLayout layout_toHomerun;
 
     // play RecyclerView
     private ArrayList<Data_playRecycler> list;
@@ -83,8 +101,8 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
     private int min = 0;
 
     // correctNumbers
-    private HashMap<String, Integer> correctsNumbers = new HashMap<String, Integer>();
-    private ArrayList<Integer> correctsNumbers_all = new ArrayList<Integer>();
+    private HashMap<String, Integer> correctsNumbers = new HashMap<String, Integer>();  // 순서 맞게
+    private ArrayList<Integer> correctsNumbers_all = new ArrayList<Integer>();  // 걍 넣기
 
     // used, unused
     private List<Integer> used = new ArrayList<Integer>(Arrays.asList());
@@ -100,40 +118,75 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         super.onActivityResult(requestCode, resultCode, data);
 
         // 다시하기
-        if (requestCode == 50 && resultCode == 61) {
+        if ((requestCode == 50 || requestCode == 53 || requestCode == 51) && resultCode == 61) {
+            // timeThread 종료
+            timeThread.interrupt();
+
             int count = data.getIntExtra("count", 0);
-            boolean ramdom = data.getBooleanExtra("ramdom", true);
+            boolean random = data.getBooleanExtra("random", true);
 
             // 직접입력
-            if (!ramdom) {
+            if (!random) {
                 Intent intent = new Intent(PlayActivity.this, setNumberActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("ramdom", ramdom);
+                intent.putExtra("random", random);
                 setResult(51, intent);
                 finish();
             // 랜덤
-            } else if (ramdom) {
-                Intent intent = new Intent(PlayActivity.this, RamdomActivity.class);
+            } else if (random) {
+                Intent intent = new Intent(PlayActivity.this, RandomActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("ramdom", ramdom);
+                intent.putExtra("random", random);
                 setResult(51, intent);
                 finish();
             }
         }
 
         // 나가기
-        else if (requestCode == 50 && resultCode == 62) {
-            boolean ramdom = data.getBooleanExtra("ramdom", true);
+        else if ((requestCode == 50 || requestCode == 53 || requestCode == 52) && resultCode == 62) {
+            // timeThread 종료
+            timeThread.interrupt();
+
+            boolean random = data.getBooleanExtra("random", true);
             Intent intent;
-            if (ramdom) {
+            if (random) {
                 intent = new Intent(PlayActivity.this, setNumberActivity.class);
             } else {
-                intent = new Intent(PlayActivity.this, RamdomActivity.class);
+                intent = new Intent(PlayActivity.this, RandomActivity.class);
             }
 
             setResult(52, intent);
             finish();
         }
+
+        // 플레이 화면 보기
+        else if ((requestCode == 50 || requestCode == 53) && resultCode == 63) {
+            R_three = true;
+
+            btn_close.setVisibility(View.GONE);
+            btn_help.setVisibility(View.GONE);
+            rv_cr.setVisibility(View.GONE);
+            layout_input.setVisibility(View.GONE);
+
+            layout_toHomerun.setVisibility(View.VISIBLE);
+
+            // getIntent
+            count = data.getIntExtra("count", 0);
+            random = data.getBooleanExtra("random", true);
+            count_question = data.getStringExtra("count_question");
+            time_minute = data.getStringExtra("time_minute");
+            time_second = data.getStringExtra("time_second");
+
+            // Intent
+            intent_return = new Intent(PlayActivity.this, HomerunActivity.class);
+            intent_return.putExtra("count", count);
+            intent_return.putExtra("random", random);
+            intent_return.putExtra("count_question", count_question);
+            intent_return.putExtra("time_minute", time_minute);
+            intent_return.putExtra("time_second", time_second);
+        }
+
+
     }
 
 
@@ -151,16 +204,23 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         btn_close = (ImageButton) findViewById(R.id.btn_close);
         btn_help = (ImageButton) findViewById(R.id.btn_help);
         btn_enter = (Button) findViewById(R.id.btn_enter);
+
+        btn_again = (Button) findViewById(R.id.btn_again);
+        btn_exit = (Button) findViewById(R.id.btn_exit);
+        btn_toHomerun = (Button) findViewById(R.id.btn_toHomerun);
+
         timeView = (TextView) findViewById(R.id.timeView);
+
+        layout_input = (LinearLayout) findViewById(R.id.layout_input);
+        layout_toHomerun = (LinearLayout) findViewById(R.id.layout_toHomerun);
 
 
         /* getIntent */
-        Intent intent = getIntent();
-        count = intent.getIntExtra("count", 0);
-        ramdom = intent.getBooleanExtra("ramdom", true);
-        setted_number = intent.getStringArrayListExtra("setted_number");
+        Intent gintent = getIntent();
+        count = gintent.getIntExtra("count", 0);
+        random = gintent.getBooleanExtra("random", true);
+        setted_number = gintent.getStringArrayListExtra("setted_number");
         Log.d("variable", "setted_number: "+ setted_number);
-
 
 
         /* play RecyclerView */
@@ -229,7 +289,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
         /* 숫자 설정 = correctsNumbers_all[] = 걍 넣기, correctsNumbers[] = 순서 맞게 */
 
-        if (ramdom) {
+        if (random) {
             // 랜덤 숫자
             int[] candidate_numbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
             candidate_numbers = shuffle(candidate_numbers);
@@ -248,7 +308,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
             }
 
 
-        } else if (!ramdom){
+        } else if (!random){
             for (int i = 0; i< count; i++) {
                 correctsNumbers.put("number"+Integer.toString(i), Integer.valueOf(setted_number.get(i)));
                 correctsNumbers_all.add(Integer.valueOf(setted_number.get(i)));
@@ -256,7 +316,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
 
         } else {
-            Toast.makeText(getApplicationContext(), "ramdom 찾을 수 없음(set numbers)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "random 찾을 수 없음(set numbers)", Toast.LENGTH_SHORT).show();
         }
 
 
@@ -353,18 +413,19 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
                         list.add(new Data_playRecycler(correctEdit_all, "HOMERUN"));
                         adapter_playRecycler.notifyDataSetChanged();
 
-                        // timeThread 종료
-                        timeThread.interrupt();
+                        // timeThread 일시정지
+                        isRunning = false;
 
                         // String 으로 변환
-                        String count_question = Integer.toString(list.size() + 1);
+                        String count_question = Integer.toString(list.size());
                         String time_mSec = String.format("%02d", mSec);
 
 
                         // Intent
                         Intent intent = new Intent(PlayActivity.this, HomerunActivity.class);
+                        intent.putExtra("code", 50);
                         intent.putExtra("count", count);
-                        intent.putExtra("ramdom", ramdom);
+                        intent.putExtra("random", random);
                         intent.putExtra("count_question", count_question);
                         intent.putExtra("time_minute", Integer.toString(min));
                         intent.putExtra("time_second", Integer.toString(sec) +"."+ time_mSec);
@@ -429,6 +490,43 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
             }
         });
+
+
+
+        /* btn_again = HomerunActivity 로, 다시하기 */
+        btn_again.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                intent_return.putExtra("code", 51);
+                startActivityForResult(intent_return, 51);
+            }
+        });
+
+
+
+
+        /* btn_exit = HomerunActivity 로, 나가기 */
+        btn_exit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                intent_return.putExtra("code", 52);
+                startActivityForResult(intent_return, 52);
+            }
+        });
+
+
+
+
+        /* btn_toHomerun = HomerunActivity 로 */
+        btn_toHomerun.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                intent_return.putExtra("code", 53);
+                startActivityForResult(intent_return, 53);
+            }
+        });
+
+
 
 
     }
@@ -575,7 +673,9 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
     /* 뒤로 가기 = Dialog_GameClose 띄우기 */
     @Override
     public void onBackPressed() {
-        GameCloseDialog();
+        if (!R_three) {
+            GameCloseDialog();
+        }
     }
 
 
@@ -601,9 +701,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
             public void onClick(DialogInterface dialog, int which) {
             }
         });
-
-        // 뒤로가기 버튼 차단
-        Dialog_GameClose.setCancelable(false);
 
         // 보이기
         Dialog_GameClose.show();

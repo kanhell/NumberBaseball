@@ -81,7 +81,7 @@ public class SettingActivity extends AppCompatActivity {
         }
 
         // Intent
-        Intent intent = new Intent(SettingActivity.this, RamdomActivity.class);
+        Intent intent = new Intent(SettingActivity.this, RandomActivity.class);
         intent.putExtra("count", count);
         startActivityForResult(intent, 20);
         Log.i("selected", "count: " + String.valueOf(count));

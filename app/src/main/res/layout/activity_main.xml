@@ -44,6 +44,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
+        android:layout_marginBottom="8dp"
         android:layout_weight="2"
         android:gravity="center"
         android:orientation="vertical"
@@ -51,26 +52,25 @@
 
         <Button
             android:id="@+id/btn_play"
-            android:layout_width="280dp"
-            android:layout_height="70dp"
+            android:layout_width="@dimen/BasicButton_width"
+            android:layout_height="@dimen/BasicButton_height"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="15dp"
-            android:backgroundTint="@color/botton1"
+            android:backgroundTint="@color/button1"
             android:text="PLAY!"
             android:textColor="@color/white"
-            android:textSize="35sp"
+            android:textSize="@dimen/BasicButton_setting_textSize"
             android:textStyle="bold" />
 
         <Button
             android:id="@+id/btn_help"
-            android:layout_width="280dp"
-            android:layout_height="70dp"
+            android:layout_width="@dimen/BasicButton_width"
+            android:layout_height="@dimen/BasicButton_height"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="8dp"
-            android:backgroundTint="@color/botton2"
+            android:layout_marginTop="@dimen/BasicButton_setting_interval"
+            android:backgroundTint="@color/button2"
             android:text="게임 방법"
             android:textColor="@color/white"
-            android:textSize="35sp"
+            android:textSize="@dimen/BasicButton_setting_textSize"
             android:textStyle="bold" />
 
 

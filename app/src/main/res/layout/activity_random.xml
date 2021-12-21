@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical"
-    tools:context=".RamdomActivity">
+    tools:context=".RandomActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -42,39 +42,39 @@
             android:textStyle="bold" />
 
         <Button
-            android:id="@+id/btn_ramdom"
-            android:layout_width="250dp"
-            android:layout_height="90dp"
+            android:id="@+id/btn_random"
+            android:layout_width="@dimen/SettingButton_width"
+            android:layout_height="@dimen/SettingButton_height"
             android:layout_gravity="center_horizontal"
-            android:backgroundTint="@color/botton1"
+            android:backgroundTint="@color/button1"
             android:text="랜덤"
             android:textColor="@color/white"
-            android:textSize="40sp"
+            android:textSize="@dimen/SettingButton_random_textSize"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="숫자가 랜덤으로 설정됩니다"
-            android:textSize="15sp" />
+            android:textSize="@dimen/SettingDetail_textSize" />
 
         <Button
             android:id="@+id/btn_withFriend"
-            android:layout_width="250dp"
-            android:layout_height="90dp"
+            android:layout_width="@dimen/SettingButton_width"
+            android:layout_height="@dimen/SettingButton_height"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="40dp"
-            android:backgroundTint="@color/botton2"
+            android:layout_marginTop="@dimen/SettingButton_random_interval"
+            android:backgroundTint="@color/button2"
             android:text="직접 입력"
             android:textColor="@color/white"
-            android:textSize="40sp"
+            android:textSize="@dimen/SettingButton_random_textSize"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="숫자를 직접 입력합니다"
-            android:textSize="15sp" />
+            android:textSize="@dimen/SettingDetail_textSize" />
 
 
     </LinearLayout>

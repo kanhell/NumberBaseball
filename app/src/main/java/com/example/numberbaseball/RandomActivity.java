@@ -11,10 +11,10 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageButton;
 
-public class RamdomActivity extends AppCompatActivity {
+public class RandomActivity extends AppCompatActivity {
 
     private ImageButton btn_back;
-    private Button btn_ramdom;
+    private Button btn_random;
     private Button btn_withFriend;
 
     private int count;
@@ -30,19 +30,19 @@ public class RamdomActivity extends AppCompatActivity {
         // 다시하기
         if (requestCode == 30 && resultCode == 51) {
             count = data.getIntExtra("count", 0);
-            boolean ramdom = data.getBooleanExtra("ramdom", true);
-            Intent intent = new Intent(RamdomActivity.this, PlayActivity.class);
+            boolean random = data.getBooleanExtra("random", true);
+            Intent intent = new Intent(RandomActivity.this, PlayActivity.class);
             intent.putExtra("count", count);
-            intent.putExtra("ramdom", ramdom);
+            intent.putExtra("random", random);
             startActivityForResult(intent, 30);
-            Log.i("selected", "ramdom? false");
+            Log.i("selected", "random? false");
             Log.v("MOVE", "Player -> SetNumber");
 
         }
 
         // 나가기
         else if (requestCode == 30 && (resultCode == 52 || resultCode == 42)) {
-            Intent intent = new Intent(RamdomActivity.this, SettingActivity.class);
+            Intent intent = new Intent(RandomActivity.this, SettingActivity.class);
             setResult(32, intent);
             finish();
         }
@@ -56,11 +56,11 @@ public class RamdomActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        setContentView(R.layout.activity_ramdom);
+        setContentView(R.layout.activity_random);
 
         /* 연결 */
         btn_back = (ImageButton) findViewById(R.id.btn_back);
-        btn_ramdom = (Button) findViewById(R.id.btn_ramdom);
+        btn_random = (Button) findViewById(R.id.btn_random);
         btn_withFriend = (Button) findViewById(R.id.btn_withFriend);
 
 
@@ -79,31 +79,31 @@ public class RamdomActivity extends AppCompatActivity {
         });
 
 
-        /* btn_ramdom = PlayActivity */
-        btn_ramdom.setOnClickListener(new View.OnClickListener() {
+        /* btn_random = PlayActivity */
+        btn_random.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 boolean request = true;
-                Intent intent = new Intent(RamdomActivity.this, PlayActivity.class);
+                Intent intent = new Intent(RandomActivity.this, PlayActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("ramdom", request);
+                intent.putExtra("random", request);
                 startActivityForResult(intent, 30);
-                Log.i("selected", "ramdom? true");
+                Log.i("selected", "random? true");
                 Log.v("MOVE", "Player -> Play");
             }
         });
 
 
-        /* btn_ramdom = setNumberActivity */
+        /* btn_random = setNumberActivity */
         btn_withFriend.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 boolean request = false;
-                Intent intent = new Intent(RamdomActivity.this, setNumberActivity.class);
+                Intent intent = new Intent(RandomActivity.this, setNumberActivity.class);
                 intent.putExtra("count", count);
-                intent.putExtra("ramdom", request);
+                intent.putExtra("random", request);
                 startActivityForResult(intent, 30);
-                Log.i("selected", "ramdom? false");
+                Log.i("selected", "random? false");
                 Log.v("MOVE", "Player -> SetNumber");
             }
         });
