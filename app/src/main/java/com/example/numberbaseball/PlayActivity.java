@@ -51,9 +51,10 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
     private String time_minute;
     private String time_second;
 
-    // Intent ( 플레이 화면 보기에서 돌아갈 때 )
-    private Intent intent_return;
-    private Boolean R_three = false;
+    // Intent
+    private Boolean use_dialog_forGiveUp = false;
+    private Intent intent_return;  // 플레이 화면 보기에서 돌아갈 때
+    private Intent intent_giveUp;  // 포기하기: 질문, 시간 null
 
     // buttons
     private ImageButton btn_close;
@@ -118,7 +119,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         super.onActivityResult(requestCode, resultCode, data);
 
         // 다시하기
-        if ((requestCode == 50 || requestCode == 53 || requestCode == 51) && resultCode == 61) {
+        if ((requestCode == 50 || requestCode == 51) && resultCode == 61) {
             // timeThread 종료
             timeThread.interrupt();
 
@@ -143,7 +144,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         }
 
         // 나가기
-        else if ((requestCode == 50 || requestCode == 53 || requestCode == 52) && resultCode == 62) {
+        else if ((requestCode == 50 || requestCode == 52) && resultCode == 62) {
             // timeThread 종료
             timeThread.interrupt();
 
@@ -157,33 +158,6 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
 
             setResult(52, intent);
             finish();
-        }
-
-        // 플레이 화면 보기
-        else if ((requestCode == 50 || requestCode == 53) && resultCode == 63) {
-            R_three = true;
-
-            btn_close.setVisibility(View.GONE);
-            btn_help.setVisibility(View.GONE);
-            rv_cr.setVisibility(View.GONE);
-            layout_input.setVisibility(View.GONE);
-
-            layout_toHomerun.setVisibility(View.VISIBLE);
-
-            // getIntent
-            count = data.getIntExtra("count", 0);
-            random = data.getBooleanExtra("random", true);
-            count_question = data.getStringExtra("count_question");
-            time_minute = data.getStringExtra("time_minute");
-            time_second = data.getStringExtra("time_second");
-
-            // Intent
-            intent_return = new Intent(PlayActivity.this, HomerunActivity.class);
-            intent_return.putExtra("count", count);
-            intent_return.putExtra("random", random);
-            intent_return.putExtra("count_question", count_question);
-            intent_return.putExtra("time_minute", time_minute);
-            intent_return.putExtra("time_second", time_second);
         }
 
 
@@ -208,6 +182,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         btn_again = (Button) findViewById(R.id.btn_again);
         btn_exit = (Button) findViewById(R.id.btn_exit);
         btn_toHomerun = (Button) findViewById(R.id.btn_toHomerun);
+        tv_show_corrects = (TextView) findViewById(R.id.tv_show_corrects);
 
         timeView = (TextView) findViewById(R.id.timeView);
 
@@ -221,6 +196,15 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
         random = gintent.getBooleanExtra("random", true);
         setted_number = gintent.getStringArrayListExtra("setted_number");
         Log.d("variable", "setted_number: "+ setted_number);
+
+
+        // Intent ( 포기하기: 질문, 시간 null )
+        intent_giveUp = new Intent(PlayActivity.this, HomerunActivity.class);
+        intent_giveUp.putExtra("count", count);
+        intent_giveUp.putExtra("random", random);
+        intent_giveUp.putExtra("count_question", "");
+        intent_giveUp.putExtra("time_minute", "");
+        intent_giveUp.putExtra("time_second", "");
 
 
         /* play RecyclerView */
@@ -673,7 +657,7 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
     /* 뒤로 가기 = Dialog_GameClose 띄우기 */
     @Override
     public void onBackPressed() {
-        if (!R_three) {
+        if (!use_dialog_forGiveUp) {
             GameCloseDialog();
         }
     }
@@ -684,16 +668,27 @@ public class PlayActivity extends AppCompatActivity implements Adapter_numbers.n
     public void GameCloseDialog() {
         // Dialog 생성
         AlertDialog.Builder Dialog_GameClose = new AlertDialog.Builder(PlayActivity.this, android.R.style.Theme_DeviceDefault_Light_Dialog);
-        Dialog_GameClose.setMessage("정말 게임을 종료하시겠습니까? \n 종료하시면 되돌릴 수 없습니다")
+        Dialog_GameClose.setMessage("정말 게임을 포기하시겠습니까? \n 포기하시면 되돌릴 수 없습니다")
                 .setTitle("경고");
 
         // 버튼 설정
-        // "종료" 를 눌렀을 때
-        Dialog_GameClose.setPositiveButton("종료", new DialogInterface.OnClickListener() {
+        // "포기하기" 를 눌렀을 때
+        Dialog_GameClose.setPositiveButton("포기하기", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 toast.cancel();
+
+                // timeThread 종료
                 timeThread.interrupt();
+
+                Intent intent;
+                if (random) {
+                    intent = new Intent(PlayActivity.this, setNumberActivity.class);
+                } else {
+                    intent = new Intent(PlayActivity.this, RandomActivity.class);
+                }
+
+                setResult(52, intent);
                 finish();
             }
             // "계속하기" 를 눌렀을 때

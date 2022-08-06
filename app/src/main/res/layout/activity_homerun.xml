@@ -187,17 +187,6 @@
             android:textSize="@dimen/BasicButton_setting_textSize"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btn_toPlay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:background="#00000000"
-            android:text="↺ 플레이 화면 보기"
-            android:textColor="@color/dark_black"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
     </LinearLayout>
 
 

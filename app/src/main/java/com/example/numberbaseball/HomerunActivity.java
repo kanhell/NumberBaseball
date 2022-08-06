@@ -19,7 +19,6 @@ public class HomerunActivity extends AppCompatActivity {
     private TextView tv_time_minute, tv_time_second;
     private Button btn_again;
     private Button btn_exit;
-    private Button btn_toPlay;
     private LinearLayout layout_minute;
 
     private int code;
@@ -43,7 +42,6 @@ public class HomerunActivity extends AppCompatActivity {
         tv_time_second = (TextView) findViewById(R.id.tv_time_second);
         btn_again = (Button) findViewById(R.id.btn_again);
         btn_exit = (Button) findViewById(R.id.btn_exit);
-        btn_toPlay = (Button) findViewById(R.id.btn_toPlay);
         layout_minute = (LinearLayout) findViewById(R.id.layout_minute);
 
 
@@ -72,7 +70,7 @@ public class HomerunActivity extends AppCompatActivity {
 
         /* Code */
         Code:
-        if (code == 50 || code == 53) {
+        if (code == 50) {
             break Code;
         } else if (code == 51) {
             Intent intent = new Intent(HomerunActivity.this, PlayActivity.class);
@@ -108,22 +106,6 @@ public class HomerunActivity extends AppCompatActivity {
                 Intent intent = new Intent(HomerunActivity.this, PlayActivity.class);
                 intent.putExtra("random", random);
                 setResult(62, intent);
-                finish();
-            }
-        });
-
-
-        /* btn_toPlay = PlayActivity 로, 플레이 화면 보기 */
-        btn_toPlay.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomerunActivity.this, PlayActivity.class);
-                intent.putExtra("count", count);
-                intent.putExtra("random", random);
-                intent.putExtra("count_question", str_question_count);
-                intent.putExtra("time_minute", str_time_minute);
-                intent.putExtra("time_second", str_time_second);
-                setResult(63, intent);
                 finish();
             }
         });
